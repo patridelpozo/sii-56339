@@ -43,4 +43,7 @@ Para ejecutarlo se abren dos terminales: primero en una de ellas se ejecuta ./te
 # Descripción
 Modificación del código para transformar el juego en una arquitectura cliente-servidor mediante tuberías (FIFOs). Se comunican cuatro procesos independientes (Servidor, Cliente, Logger y Bot), pasando las coordenadas y los puntos a través de pipe_ coor, y recibiendo los comandos de las raquetas mediante pipe_teclas gracias a un hilo concurrente en el servidor.
 
+# Código modificado
+Se eliminan tenis.cpp, Mundo.cpp y Mundo.h. Se copian estos y se renombran como MundoServidor.h, MundoServidor.cpp, MundoCliente.h, MundoCliente.cpp, servidor.cpp y cliente.cpp. 
+Se modifica el código de cada uno para adaptarlo a la nueva estructura, usando el código que se tenía hecho de base. Se añaden dos tuberías: pipe_teclas y pipe_coor, además de la incorporación de bot.cpp adaptado a los FIFOs.
 

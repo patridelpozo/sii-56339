@@ -174,7 +174,7 @@ void CMundoServidor::OnTimer(int value)
 	
 	
 	char cad[200];
-	sprintf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d", 
+	sprintf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d\n", 
         esfera.centro.x, esfera.centro.y, 
         jugador1.x1, jugador1.y1, jugador1.x2, jugador1.y2, 
         jugador2.x1, jugador2.y1, jugador2.x2, jugador2.y2, 
@@ -215,6 +215,7 @@ void CMundoServidor::RecibeComandosJugador()
             sscanf(cad, "%c", &key);
             if(key == 's') jugador1.velocidad.y = -4;
             if(key == 'w') jugador1.velocidad.y = 4;
+            if(key == 'p') jugador1.velocidad.y = 0;
             if(key == 'l') jugador2.velocidad.y = -4;
             if(key == 'o') jugador2.velocidad.y = 4;
       }

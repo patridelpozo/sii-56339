@@ -44,10 +44,20 @@ int main(int argc, char* argv[])
                 continue; // Si el servidor manda el texto de gol, lo ignoramos
             }
             
+            // Tomamos la última línea recibida para evitar coordenadas atrasadas
+            char *ultima_linea = buffer;
+            char *ptr = buffer;
+            while ((ptr = strchr(ptr, '\n')) != NULL) {
+                if (*(ptr + 1) != '\0') {
+                    ultima_linea = ptr + 1;
+                }
+                ptr++;
+            }
+            
             float j2_x1_dummy, j2_y1_dummy, j2_x2_dummy, j2_y2_dummy;
             int p1_dummy, p2_dummy; // Variables temporales para los puntos
             
-            sscanf(buffer, "%f %f %f %f %f %f %f %f %f %f %d %d", 
+            sscanf(ultima_linea, "%f %f %f %f %f %f %f %f %f %f %d %d", 
                    &dat.esfera.centro.x, &dat.esfera.centro.y, 
                    &dat.jugador1.x1, &dat.jugador1.y1, &dat.jugador1.x2, &dat.jugador1.y2, 
                    &j2_x1_dummy, &j2_y1_dummy, &j2_x2_dummy, &j2_y2_dummy, 
@@ -55,11 +65,14 @@ int main(int argc, char* argv[])
         }
 
         // LÓGICA DE LA PRÁCTICA 3
-        if (dat.esfera.centro.y > dat.jugador1.y1) {
-            dat.accion = 1; // Arriba
+        float centro_raqueta1 = (dat.jugador1.y1 + dat.jugador1.y2) / 2.0f;
+        float margen = 0.15f;
+
+        if (dat.esfera.centro.y > centro_raqueta1 + margen) {
+            dat.accion = 1; // Subir (jugador 1 -> 'w')
         }
-        else if (dat.esfera.centro.y < dat.jugador1.y1) {
-            dat.accion = -1; // Abajo
+        else if (dat.esfera.centro.y < centro_raqueta1 - margen) {
+            dat.accion = -1; // Bajar (jugador 1 -> 's')
         }
         else {
             dat.accion = 0;
@@ -67,12 +80,16 @@ int main(int argc, char* argv[])
         
         // ENVÍO DE LA TECLA POR EL FIFO
         char cadena_tecla[10];
-        if (dat.accion == 1) {
-            sprintf(cadena_tecla, "o");
+       if (dat.accion == 1) {
+            sprintf(cadena_tecla, "w");
             write(fd_teclas, cadena_tecla, strlen(cadena_tecla) + 1);
         }
         else if (dat.accion == -1) {
-            sprintf(cadena_tecla, "l");
+            sprintf(cadena_tecla, "s");
+            write(fd_teclas, cadena_tecla, strlen(cadena_tecla) + 1);
+        }
+        else {
+            sprintf(cadena_tecla, "p");
             write(fd_teclas, cadena_tecla, strlen(cadena_tecla) + 1);
         }
     }
