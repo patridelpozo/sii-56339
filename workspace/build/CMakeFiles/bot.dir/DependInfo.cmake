@@ -8,6 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/patridelpozo/sii-56339/workspace/src/Esfera.cpp" "CMakeFiles/bot.dir/src/Esfera.cpp.o" "gcc" "CMakeFiles/bot.dir/src/Esfera.cpp.o.d"
+  "/home/patridelpozo/sii-56339/workspace/src/Plano.cpp" "CMakeFiles/bot.dir/src/Plano.cpp.o" "gcc" "CMakeFiles/bot.dir/src/Plano.cpp.o.d"
+  "/home/patridelpozo/sii-56339/workspace/src/Raqueta.cpp" "CMakeFiles/bot.dir/src/Raqueta.cpp.o" "gcc" "CMakeFiles/bot.dir/src/Raqueta.cpp.o.d"
+  "/home/patridelpozo/sii-56339/workspace/src/Vector2D.cpp" "CMakeFiles/bot.dir/src/Vector2D.cpp.o" "gcc" "CMakeFiles/bot.dir/src/Vector2D.cpp.o.d"
   "/home/patridelpozo/sii-56339/workspace/src/bot.cpp" "CMakeFiles/bot.dir/src/bot.cpp.o" "gcc" "CMakeFiles/bot.dir/src/bot.cpp.o.d"
   "" "bot" "gcc" "CMakeFiles/bot.dir/link.d"
   )

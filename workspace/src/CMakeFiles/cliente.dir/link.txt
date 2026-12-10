@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/cliente.dir/link.d CMakeFiles/cliente.dir/cliente.cpp.o CMakeFiles/cliente.dir/MundoCliente.cpp.o CMakeFiles/cliente.dir/Esfera.cpp.o CMakeFiles/cliente.dir/Plano.cpp.o CMakeFiles/cliente.dir/Raqueta.cpp.o CMakeFiles/cliente.dir/Vector2D.cpp.o -o cliente  -lglut -lGL -lGLU

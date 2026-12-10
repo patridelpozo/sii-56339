@@ -2,6 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 #include <fstream>
+#include <iostream>
 #include "MundoServidor.h"
 #include "glut.h"
 #include <fcntl.h>
@@ -26,8 +27,14 @@ CMundoServidor::CMundoServidor()
 
 CMundoServidor::~CMundoServidor()
 {
-	close(fd_pipe); //Cerrar tuberia
-	unlink("pipe_coor"); //Borramos del SO
+	/*close(fd_pipe); //Cerrar tuberia
+	unlink("pipe_coor"); //Borramos del SO*/
+	if (cliente_conectado) conexion.Close();
+	servidor.Close();
+	close(fd_pipe);
+	close(fd_pipe_in);
+	unlink("pipe_coor");
+	unlink("pipe_teclas");
 }
 
 void CMundoServidor::InitGL()
@@ -162,8 +169,8 @@ void CMundoServidor::OnTimer(int value)
         char mensaje[100];
         sprintf(mensaje, "Jugador 1 marca 1 punto, lleva un total de %d puntos\n", puntos1);
         write(fd_pipe, mensaje, strlen(mensaje)+1);
-
 	}
+	
 	
 	if(puntos1>=3 || puntos2>=3)
 	{
@@ -175,11 +182,21 @@ void CMundoServidor::OnTimer(int value)
 	
 	char cad[200];
 	sprintf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d\n", 
-        esfera.centro.x, esfera.centro.y, 
-        jugador1.x1, jugador1.y1, jugador1.x2, jugador1.y2, 
-        jugador2.x1, jugador2.y1, jugador2.x2, jugador2.y2, 
-        puntos1, puntos2);
+		esfera.centro.x, esfera.centro.y, 
+		jugador1.x1, jugador1.y1, jugador1.x2, jugador1.y2, 
+		jugador2.x1, jugador2.y1, jugador2.x2, jugador2.y2, 
+		puntos1, puntos2);
+		
+	// Envío por tubería a logger y bot
 	write(fd_pipe, cad, strlen(cad) + 1);
+	
+	// Envío por socket al cliente conectado
+	if (cliente_conectado) {
+		if (conexion.Send(cad, sizeof(cad)) < 0) {
+			cliente_conectado = false;
+		}
+	}
+	
 	
 	glutPostRedisplay();
 }
@@ -188,8 +205,6 @@ void CMundoServidor::OnKeyboardDown(unsigned char key, int x, int y)
 {
 	switch(key)
 	{
-//	case 'a':jugador1.velocidad.x=-1;break;
-//	case 'd':jugador1.velocidad.x=1;break;
 	case 's':jugador1.velocidad.y=-4;break;
 	case 'w':jugador1.velocidad.y=4;break;
 	case 'l':jugador2.velocidad.y=-4;break;
@@ -205,14 +220,46 @@ void* hilo_comandos(void* d)
       return NULL;
 }
 
+void* hilo_conexion(void* d)
+{
+	CMundoServidor* p = (CMundoServidor*)d;
+	p->EsperaConexion();
+	return NULL;
+}
+
+void* hilo_bot(void* d)
+{
+	CMundoServidor* p = (CMundoServidor*)d;
+	p->RecibeComandosBot();
+	return NULL;
+}
+
+void CMundoServidor::EsperaConexion()
+{
+	conexion = servidor.Accept();
+	char nombre_cliente[50];
+	if (conexion.Receive(nombre_cliente, sizeof(nombre_cliente)) > 0) {
+		std::cout << "Cliente conectado: " << nombre_cliente << std::endl;
+		cliente_conectado = true;
+		pthread_create(&thid_comandos, NULL, hilo_comandos, this);
+	}
+}
+
+
+
 void CMundoServidor::RecibeComandosJugador()
 {
-	while (1) {
-            usleep(10); // Pausa breve para no saturar la CPU
-            char cad[100];
-            read(fd_pipe_in, cad, sizeof(cad));
+	while (cliente_conectado) {
+            char cad[10];
+            /*read(fd_pipe_in, cad, sizeof(cad));
             unsigned char key;
-            sscanf(cad, "%c", &key);
+            sscanf(cad, "%c", &key);*/
+            int bytes = conexion.Receive(cad, sizeof(cad));
+		if (bytes <= 0) {
+			cliente_conectado = false;
+			break;
+		}
+	    unsigned char key = cad[0];
             if(key == 's') jugador1.velocidad.y = -4;
             if(key == 'w') jugador1.velocidad.y = 4;
             if(key == 'p') jugador1.velocidad.y = 0;
@@ -221,9 +268,30 @@ void CMundoServidor::RecibeComandosJugador()
       }
 }
 
+void CMundoServidor::RecibeComandosBot()
+{
+	while (1) {
+		usleep(10);
+		char cad[100];
+		int n = read(fd_pipe_in, cad, sizeof(cad));
+		if (n > 0) {
+			unsigned char key;
+			sscanf(cad, "%c", &key);
+			if (key == 's') jugador1.velocidad.y = -4;
+			if (key == 'w') jugador1.velocidad.y = 4;
+			if (key == 'p') jugador1.velocidad.y = 0;
+			if (key == 'l') jugador2.velocidad.y = -4;
+			if (key == 'o') jugador2.velocidad.y = 4;
+		}
+	}
+}
 
 void CMundoServidor::Init()
 {
+	puntos1=0;
+	puntos2=0;
+	cliente_conectado=false;
+	
 	Plano p;
 //pared inferior
 	p.x1=-7;p.y1=-5;
@@ -254,7 +322,7 @@ void CMundoServidor::Init()
 	jugador2.x2=6;jugador2.y2=1;
 
 	
-	
+	//Tuberias para logger y bot
 	mkfifo("pipe_coor", 0666);
 	fd_pipe = open ("pipe_coor", O_RDWR);
 	if(fd_pipe<0){
@@ -267,7 +335,21 @@ void CMundoServidor::Init()
     		perror("No se pudo abrir la tuberia de teclas en el servidor");
 	}
 
-	// Crear el hilo concurrente que procesará los comandos
-	pthread_create(&thid1, NULL, hilo_comandos, this);
+	/* Crear el hilo concurrente que procesará los comandos
+	pthread_create(&thid1, NULL, hilo_comandos, this);*/
+	
+	// Inicializar socket del servidor
+	char ip[] = "127.0.0.1";
+	if (servidor.InitServer(ip, 8000) < 0) {
+		perror("Error al iniciar servidor de sockets");
+		exit(1);
+	}
+
+	// Hilo para aceptar conexión del cliente sin bloquear OpenGL
+	pthread_create(&thid_conexion, NULL, hilo_conexion, this);
+
+	// Hilo para comandos del bot
+	pthread_create(&thid_bot, NULL, hilo_bot, this);
+	
 }
 

@@ -14,7 +14,7 @@
 
 #include "Esfera.h"
 #include "Raqueta.h"
-//#include "DatosMemCompartida.h"
+#include "Socket.h"
 
 class CMundoCliente  
 {
@@ -22,7 +22,7 @@ public:
 	void Init();
 	CMundoCliente();
 	virtual ~CMundoCliente();
-	//DatosMemCompartida *datosMemCompartida;	
+		
 	
 	void InitGL();	
 	void OnKeyboardDown(unsigned char key, int x, int y);
@@ -40,6 +40,9 @@ public:
 	int puntos2;
 	int fd_pipe;
 	int fd_pipe_teclas;
+	
+	Socket cliente;
+	char nombre[50];
 };
 
 #endif // !defined(AFX_MUNDO_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_)

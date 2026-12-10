@@ -86,18 +86,82 @@ CMakeFiles/bot.dir/src/bot.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/bot.dir/src/bot.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/patridelpozo/sii-56339/workspace/src/bot.cpp -o CMakeFiles/bot.dir/src/bot.cpp.s
 
+CMakeFiles/bot.dir/src/Esfera.cpp.o: CMakeFiles/bot.dir/flags.make
+CMakeFiles/bot.dir/src/Esfera.cpp.o: /home/patridelpozo/sii-56339/workspace/src/Esfera.cpp
+CMakeFiles/bot.dir/src/Esfera.cpp.o: CMakeFiles/bot.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/patridelpozo/sii-56339/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/bot.dir/src/Esfera.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bot.dir/src/Esfera.cpp.o -MF CMakeFiles/bot.dir/src/Esfera.cpp.o.d -o CMakeFiles/bot.dir/src/Esfera.cpp.o -c /home/patridelpozo/sii-56339/workspace/src/Esfera.cpp
+
+CMakeFiles/bot.dir/src/Esfera.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/bot.dir/src/Esfera.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/patridelpozo/sii-56339/workspace/src/Esfera.cpp > CMakeFiles/bot.dir/src/Esfera.cpp.i
+
+CMakeFiles/bot.dir/src/Esfera.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/bot.dir/src/Esfera.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/patridelpozo/sii-56339/workspace/src/Esfera.cpp -o CMakeFiles/bot.dir/src/Esfera.cpp.s
+
+CMakeFiles/bot.dir/src/Raqueta.cpp.o: CMakeFiles/bot.dir/flags.make
+CMakeFiles/bot.dir/src/Raqueta.cpp.o: /home/patridelpozo/sii-56339/workspace/src/Raqueta.cpp
+CMakeFiles/bot.dir/src/Raqueta.cpp.o: CMakeFiles/bot.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/patridelpozo/sii-56339/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/bot.dir/src/Raqueta.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bot.dir/src/Raqueta.cpp.o -MF CMakeFiles/bot.dir/src/Raqueta.cpp.o.d -o CMakeFiles/bot.dir/src/Raqueta.cpp.o -c /home/patridelpozo/sii-56339/workspace/src/Raqueta.cpp
+
+CMakeFiles/bot.dir/src/Raqueta.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/bot.dir/src/Raqueta.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/patridelpozo/sii-56339/workspace/src/Raqueta.cpp > CMakeFiles/bot.dir/src/Raqueta.cpp.i
+
+CMakeFiles/bot.dir/src/Raqueta.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/bot.dir/src/Raqueta.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/patridelpozo/sii-56339/workspace/src/Raqueta.cpp -o CMakeFiles/bot.dir/src/Raqueta.cpp.s
+
+CMakeFiles/bot.dir/src/Plano.cpp.o: CMakeFiles/bot.dir/flags.make
+CMakeFiles/bot.dir/src/Plano.cpp.o: /home/patridelpozo/sii-56339/workspace/src/Plano.cpp
+CMakeFiles/bot.dir/src/Plano.cpp.o: CMakeFiles/bot.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/patridelpozo/sii-56339/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/bot.dir/src/Plano.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bot.dir/src/Plano.cpp.o -MF CMakeFiles/bot.dir/src/Plano.cpp.o.d -o CMakeFiles/bot.dir/src/Plano.cpp.o -c /home/patridelpozo/sii-56339/workspace/src/Plano.cpp
+
+CMakeFiles/bot.dir/src/Plano.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/bot.dir/src/Plano.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/patridelpozo/sii-56339/workspace/src/Plano.cpp > CMakeFiles/bot.dir/src/Plano.cpp.i
+
+CMakeFiles/bot.dir/src/Plano.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/bot.dir/src/Plano.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/patridelpozo/sii-56339/workspace/src/Plano.cpp -o CMakeFiles/bot.dir/src/Plano.cpp.s
+
+CMakeFiles/bot.dir/src/Vector2D.cpp.o: CMakeFiles/bot.dir/flags.make
+CMakeFiles/bot.dir/src/Vector2D.cpp.o: /home/patridelpozo/sii-56339/workspace/src/Vector2D.cpp
+CMakeFiles/bot.dir/src/Vector2D.cpp.o: CMakeFiles/bot.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/patridelpozo/sii-56339/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/bot.dir/src/Vector2D.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bot.dir/src/Vector2D.cpp.o -MF CMakeFiles/bot.dir/src/Vector2D.cpp.o.d -o CMakeFiles/bot.dir/src/Vector2D.cpp.o -c /home/patridelpozo/sii-56339/workspace/src/Vector2D.cpp
+
+CMakeFiles/bot.dir/src/Vector2D.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/bot.dir/src/Vector2D.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/patridelpozo/sii-56339/workspace/src/Vector2D.cpp > CMakeFiles/bot.dir/src/Vector2D.cpp.i
+
+CMakeFiles/bot.dir/src/Vector2D.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/bot.dir/src/Vector2D.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/patridelpozo/sii-56339/workspace/src/Vector2D.cpp -o CMakeFiles/bot.dir/src/Vector2D.cpp.s
+
 # Object files for target bot
 bot_OBJECTS = \
-"CMakeFiles/bot.dir/src/bot.cpp.o"
+"CMakeFiles/bot.dir/src/bot.cpp.o" \
+"CMakeFiles/bot.dir/src/Esfera.cpp.o" \
+"CMakeFiles/bot.dir/src/Raqueta.cpp.o" \
+"CMakeFiles/bot.dir/src/Plano.cpp.o" \
+"CMakeFiles/bot.dir/src/Vector2D.cpp.o"
 
 # External object files for target bot
 bot_EXTERNAL_OBJECTS =
 
 bot: CMakeFiles/bot.dir/src/bot.cpp.o
+bot: CMakeFiles/bot.dir/src/Esfera.cpp.o
+bot: CMakeFiles/bot.dir/src/Raqueta.cpp.o
+bot: CMakeFiles/bot.dir/src/Plano.cpp.o
+bot: CMakeFiles/bot.dir/src/Vector2D.cpp.o
 bot: CMakeFiles/bot.dir/build.make
 bot: CMakeFiles/bot.dir/compiler_depend.ts
 bot: CMakeFiles/bot.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/patridelpozo/sii-56339/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable bot"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/patridelpozo/sii-56339/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable bot"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/bot.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -14,7 +14,7 @@
 
 #include "Esfera.h"
 #include "Raqueta.h"
-//#include "DatosMemCompartida.h"
+#include "Socket.h"
 
 class CMundoServidor  
 {
@@ -22,14 +22,16 @@ public:
 	void Init();
 	CMundoServidor();
 	virtual ~CMundoServidor();
-	//DatosMemCompartida *datosMemCompartida;	
+		
 	
 	void InitGL();	
 	void OnKeyboardDown(unsigned char key, int x, int y);
 	void OnTimer(int value);
 	void OnDraw();	
 
+	void EsperaConexion();
 	void RecibeComandosJugador();
+	void RecibeComandosBot();
 	
 	Esfera esfera;
 	std::vector<Plano> paredes;
@@ -43,7 +45,13 @@ public:
 	int fd_pipe;
 	int fd_pipe_in;
 	
-	pthread_t thid1;
+	Socket servidor; // Socket de escucha/conexión
+	Socket conexion; // Socket de comunicación con el cliente
+	bool cliente_conectado;
+	
+	pthread_t thid_conexion;
+	pthread_t thid_comandos;
+	pthread_t thid_bot;
 	
 };
 

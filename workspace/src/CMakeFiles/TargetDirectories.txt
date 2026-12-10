@@ -1,0 +1,6 @@
+/home/patridelpozo/sii-56339/workspace/src/CMakeFiles/servidor.dir
+/home/patridelpozo/sii-56339/workspace/src/CMakeFiles/cliente.dir
+/home/patridelpozo/sii-56339/workspace/src/CMakeFiles/logger.dir
+/home/patridelpozo/sii-56339/workspace/src/CMakeFiles/bot.dir
+/home/patridelpozo/sii-56339/workspace/src/CMakeFiles/edit_cache.dir
+/home/patridelpozo/sii-56339/workspace/src/CMakeFiles/rebuild_cache.dir

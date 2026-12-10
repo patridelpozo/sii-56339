@@ -2,6 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 #include <fstream>
+#include <iostream>
 #include "MundoCliente.h"
 #include "glut.h"
 #include <fcntl.h>
@@ -26,7 +27,8 @@ CMundoCliente::CMundoCliente()
 
 CMundoCliente::~CMundoCliente()
 {
-	close(fd_pipe); //Cerrar tuberia
+	cliente.Close();
+	//close(fd_pipe); //Cerrar tuberia
 }
 
 void CMundoCliente::InitGL()
@@ -38,7 +40,7 @@ void CMundoCliente::InitGL()
 	glEnable(GL_COLOR_MATERIAL);
 	
 	glMatrixMode(GL_PROJECTION);
-	gluPerspective( 40.0, 800/600.0f, 0.1, 150); //ghah
+	gluPerspective( 40.0, 800/600.0f, 0.1, 150);
 }
 
 void print(char *mensaje, int x, int y, float r, float g, float b)
@@ -119,17 +121,16 @@ void CMundoCliente::OnDraw()
 }
 
 void CMundoCliente::OnTimer(int value)
-{	
-	
-	
+{		
 	char cad[200];
-	int bytes = read(fd_pipe, cad, sizeof(cad));
+	//int bytes = read(fd_pipe, cad, sizeof(cad));
+	int bytes = cliente.Receive(cad, sizeof(cad));
 	if(bytes > 0) {
     	   sscanf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d", 
-           &esfera.centro.x, &esfera.centro.y, 
-           &jugador1.x1, &jugador1.y1, &jugador1.x2, &jugador1.y2, 
-           &jugador2.x1, &jugador2.y1, &jugador2.x2, &jugador2.y2, 
-           &puntos1, &puntos2);
+		   &esfera.centro.x, &esfera.centro.y, 
+		   &jugador1.x1, &jugador1.y1, &jugador1.x2, &jugador1.y2, 
+		   &jugador2.x1, &jugador2.y1, &jugador2.x2, &jugador2.y2, 
+		   &puntos1, &puntos2);
 	}	
 	glutPostRedisplay(); // Para forzar a que el cliente redibuje la pantalla con las nuevas coordenadas
 	
@@ -140,18 +141,22 @@ void CMundoCliente::OnKeyboardDown(unsigned char key, int x, int y)
 	//Enviamos la tecla por la tubería pipe_teclas
 	char cad[100];
     	sprintf(cad, "%c", key);
-    	write(fd_pipe_teclas, cad, strlen(cad) + 1);
+    	//write(fd_pipe_teclas, cad, strlen(cad) + 1);
+    	cliente.Send(cad, sizeof(cad));
 }
 
 void CMundoCliente::Init()
 {
+	puntos1=0;
+	puntos2=0;
+	
 	Plano p;
-//pared inferior
+	//pared inferior
 	p.x1=-7;p.y1=-5;
 	p.x2=7;p.y2=-5;
 	paredes.push_back(p);
 
-//superior
+	//superior
 	p.x1=-7;p.y1=5;
 	p.x2=7;p.y2=5;
 	paredes.push_back(p);
@@ -178,7 +183,7 @@ void CMundoCliente::Init()
 
 	
 	
-	fd_pipe = open("pipe_coor", O_RDONLY);
+	/*fd_pipe = open("pipe_coor", O_RDONLY);
 	if(fd_pipe < 0) {
    		perror("Error al abrir la tuberia de coordenadas en el cliente");
 	}
@@ -187,7 +192,21 @@ void CMundoCliente::Init()
 	fd_pipe_teclas = open("pipe_teclas", O_WRONLY);
 	if(fd_pipe_teclas < 0) {
     		perror("No se pudo abrir la tuberia de teclas en el cliente");
+	}*/
+	
+	// Pedir nombre por teclado
+	std::cout << "Introduce tu nombre de jugador: ";
+	std::cin >> nombre;
+
+	// Conectar al servidor
+	char ip[] = "127.0.0.1";
+	if (cliente.Connect(ip, 8000) < 0) {
+		perror("Error al conectar con el servidor");
+		exit(1);
 	}
+
+	// Enviar el nombre al servidor
+	cliente.Send(nombre, sizeof(nombre));
 	
 }
 
