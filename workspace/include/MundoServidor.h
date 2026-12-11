@@ -19,7 +19,8 @@
 class CMundoServidor  
 {
 public:
-	void Init();
+	//PARA LA VERSIÓN CLIENTE BÁSICO P5
+	/*void Init();
 	CMundoServidor();
 	virtual ~CMundoServidor();
 		
@@ -51,7 +52,46 @@ public:
 	
 	pthread_t thid_conexion;
 	pthread_t thid_comandos;
+	pthread_t thid_bot;*/
+	
+	
+	//PARA LA VERSIÓN CLIENTE MÚLTIPLE P5
+	void Init();
+	CMundoServidor();
+	virtual ~CMundoServidor();
+	
+	void InitGL();	
+	void OnKeyboardDown(unsigned char key, int x, int y);
+	void OnTimer(int value);
+	void OnDraw();	
+
+	void GestionaConexiones();
+	void RecibeComandosJugador(int indice);
+	void RecibeComandosBot();
+	
+	Esfera esfera;
+	std::vector<Plano> paredes;
+	Plano fondo_izq;
+	Plano fondo_dcho;
+	Raqueta jugador1;
+	Raqueta jugador2;
+
+	int puntos1;
+	int puntos2;
+	int fd_pipe;
+	int fd_pipe_in;
+	
+	Socket servidor;
+	std::vector<Socket> conexiones;
+	std::vector<std::string> nombres;
+	
+	pthread_mutex_t mutex_conexiones;
+	pthread_t thid_conexiones;
 	pthread_t thid_bot;
+	
+
+	
+
 	
 };
 
